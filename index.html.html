@@ -1,0 +1,912 @@
+<!DOCTYPE html>
+<html lang="tr" class="scroll-smooth">
+<head>
+    <!-- 
+        STOID. - Yapay Zeka Ajansı Web Sitesi
+        Bu dosya, GitHub Pages gibi platformlarda kolayca yayınlanabilmesi için 
+        tüm HTML, CSS ve JavaScript kodlarını içerecek şekilde hazırlanmıştır.
+        Tek yapmanız gereken bu dosyayı "index.html" olarak kaydetmek ve 
+        GitHub reponuza yüklemektir.
+    -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STOID. - Yapay Zeka Ajansı</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <!-- Lucide Icons -->
+    <script src="https://cdn.jsdelivr.net/npm/lucide@latest/dist/umd/lucide.js"></script>
+
+    <style>
+        /* Custom styles for the page */
+        :root {
+            --scroll-speed: 2;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #000000;
+            color: #E5E5E5;
+            overflow-x: hidden;
+        }
+        
+        /* Animated Gradient Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 15% 50%, #333333, transparent 40%),
+                        radial-gradient(circle at 85% 30%, #cccccc, transparent 40%);
+            animation: gradient-animation 20s ease-in-out infinite;
+            z-index: -1;
+            opacity: 0.2;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%, 100% 50%; }
+            50% { background-position: 100% 50%, 0% 50%; }
+            100% { background-position: 0% 50%, 100% 50%; }
+        }
+
+        .hero-bg {
+            background-color: transparent;
+        }
+
+        /* Interactive Card Style */
+        .interactive-card {
+            border: 1px solid #222;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+            background: rgba(17, 17, 17, 0.8);
+            backdrop-filter: blur(10px);
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+        .interactive-card:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(255, 255, 255, 0.06), transparent 40%);
+            opacity: 0;
+            transition: opacity 0.5s;
+        }
+        .interactive-card:hover:before {
+            opacity: 1;
+        }
+        .interactive-card:hover {
+            border-color: #888;
+            transform: translateY(-10px) scale(1.03) perspective(1000px) rotateX(2deg) rotateY(-2deg);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5);
+        }
+        .card-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Enhanced CTA Button with Glow */
+        .cta-button {
+            position: relative;
+            transition: all 0.3s ease-in-out;
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(255, 255, 255, 0.4);
+        }
+        
+        /* Enhanced Scroll Animation */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px) scale(0.98);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .reveal {
+            opacity: 0;
+        }
+        .reveal.visible {
+            animation: fadeInUp 1s cubic-bezier(0.19, 1, 0.22, 1) forwards;
+        }
+        /* Staggered animation delays */
+        .delay-100 { animation-delay: 0.1s; }
+        .delay-200 { animation-delay: 0.2s; }
+        .delay-300 { animation-delay: 0.3s; }
+        .delay-400 { animation-delay: 0.4s; }
+        .delay-500 { animation-delay: 0.5s; }
+        .delay-600 { animation-delay: 0.6s; }
+        .delay-700 { animation-delay: 0.7s; }
+        
+        /* Services Tab Style */
+        .tab-button {
+            transition: all 0.3s ease;
+        }
+        .tab-button.active {
+            color: white;
+            background-color: #333;
+        }
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        /* FAQ Accordion Style */
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .faq-answer.open {
+            max-height: 200px;
+        }
+        .faq-question i {
+            transition: transform 0.3s ease;
+        }
+        .faq-question.open i {
+            transform: rotate(180deg);
+        }
+
+        /* New Word-by-Word Animation */
+        .animated-headline-words span {
+            display: inline-block;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s cubic-bezier(0.19, 1, 0.22, 1), transform 0.6s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .animated-headline-words.visible span {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* New Process Section Styles */
+        .process-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+        @media (min-width: 768px) {
+            .process-grid {
+                grid-template-columns: 1fr auto 1fr auto 1fr;
+                align-items: center;
+            }
+        }
+        .process-card {
+            background-color: #191919;
+            border: 1px solid #222;
+        }
+        .process-connector {
+            height: 2px;
+            width: 100%;
+            background-color: #333;
+            transform-origin: left;
+            transform: scaleX(0);
+            transition: transform 0.5s ease-in-out;
+        }
+        .process-grid.visible .process-connector {
+            transform: scaleX(1);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Header -->
+    <header class="fixed top-0 left-0 w-full bg-black/60 backdrop-blur-xl z-50 border-b border-zinc-900">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-3xl font-black tracking-tighter transition-transform duration-300 hover:scale-105">STOID.</a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a href="#surec" class="text-zinc-400 hover:text-white transition-transform duration-300 hover:scale-105">Süreç</a>
+                <a href="#hizmetler" class="text-zinc-400 hover:text-white transition-transform duration-300 hover:scale-105">Hizmetler</a>
+                <a href="#roi" class="text-zinc-400 hover:text-white transition-transform duration-300 hover:scale-105">Faydalar</a>
+                <a href="#iletisim" class="text-zinc-400 hover:text-white transition-transform duration-300 hover:scale-105">İletişim</a>
+            </nav>
+            <a href="#iletisim" class="hidden md:block bg-white text-black font-bold px-5 py-2 rounded-lg cta-button flex items-center gap-2">
+                Bize Ulaşın
+            </a>
+            <button id="mobile-menu-button" class="md:hidden text-white">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden px-6 pb-4 bg-black/90">
+             <a href="#surec" class="block py-2 text-zinc-300 hover:text-white">Süreç</a>
+             <a href="#hizmetler" class="block py-2 text-zinc-300 hover:text-white">Hizmetler</a>
+             <a href="#roi" class="block py-2 text-zinc-300 hover:text-white">Faydalar</a>
+             <a href="#iletisim" class="block py-2 text-zinc-300 hover:text-white">İletişim</a>
+             <a href="#iletisim" class="block mt-4 bg-white text-black font-bold px-5 py-3 rounded-lg text-center cta-button">
+                 Bize Ulaşın
+            </a>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-bg relative min-h-screen flex flex-col items-center justify-center text-center px-6">
+            <div class="container mx-auto z-10">
+                <h1 class="animated-headline-words text-4xl md:text-7xl font-black leading-tight mb-6">
+                    <span>Müşteri</span> <span>Etkileşiminde</span> <span>Devrim</span> <span>Yaratın</span>
+                </h1>
+                <p class="max-w-2xl mx-auto text-lg md:text-xl text-zinc-400 mb-12 reveal delay-100">
+                    7/24 çalışan akıllı otomasyonlarla operasyonel maliyetlerinizi düşürün, satışlarınızı artırın ve markanıza kesintisiz bir büyüme sağlayın.
+                </p>
+                <div class="reveal delay-200">
+                    <a href="#hizmetler" class="bg-white text-black font-bold px-8 py-4 rounded-lg cta-button text-lg">
+                        Stratejinizi Oluşturalım
+                    </a>
+                </div>
+            </div>
+            <div class="w-full absolute bottom-10 left-0">
+                <div class="container mx-auto">
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                        <div class="reveal delay-300">
+                            <p class="stat-number text-4xl font-bold" data-goal="98">0%</p>
+                            <p class="text-zinc-400">Müşteri Memnuniyeti</p>
+                        </div>
+                        <div class="reveal delay-400">
+                            <p class="stat-number text-4xl font-bold" data-goal="40">+0%</p>
+                            <p class="text-zinc-400">Verimlilik Artışı</p>
+                        </div>
+                        <div class="reveal delay-500">
+                            <p class="stat-number text-4xl font-bold" data-goal="24">7/0</p>
+                            <p class="text-zinc-400">Aktif Otomasyon</p>
+                        </div>
+                        <div class="reveal delay-600">
+                            <p class="stat-number text-4xl font-bold" data-goal="50">-0%</p>
+                            <p class="text-zinc-400">Operasyonel Maliyet</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Why AI Section -->
+        <section id="neden-ai" class="py-16 md:py-24 bg-transparent">
+             <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal relative">
+                        <canvas id="particle-canvas" class="absolute top-0 left-0 w-full h-full rounded-2xl"></canvas>
+                        <img src="https://i.hizliresim.com/9mabrb5.png" onerror="this.onerror=null;this.src='https://placehold.co/600x800/0a0a0a/171717?text=Stratejik+Bak%C4%B1%C5%9F';" alt="Yapay Zeka Stratejisi" class="rounded-2xl w-full h-auto relative z-10">
+                    </div>
+                    <div class="space-y-8">
+                        <div class="reveal">
+                            <p class="font-semibold text-zinc-400 mb-2">Stratejik Bakış</p>
+                            <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                                <span>Neden</span> <span>Yapay</span> <span>Zeka?</span>
+                            </h2>
+                            <p class="text-zinc-400 mt-4 text-lg">Yapay zeka kullanmayan işletmeler hızla geride kalıyor. Rekabet avantajı kazanmak için hız, verimlilik ve düşük maliyet vazgeçilmezdir.</p>
+                        </div>
+                        <div class="interactive-card p-8 rounded-2xl reveal delay-100">
+                            <div class="card-content">
+                                <h3 class="text-xl font-bold mb-2">Hız ve Verimlilik</h3>
+                                <p class="text-zinc-400">AI, tekrarlayan görevleri saniyeler içinde tamamlayarak iş süreçlerinizi %70'e kadar hızlandırır.</p>
+                            </div>
+                        </div>
+                        <div class="interactive-card p-8 rounded-2xl reveal delay-200">
+                            <div class="card-content">
+                                <h3 class="text-xl font-bold mb-2">Rekabet Avantajı</h3>
+                                <p class="text-zinc-400">Müşteriye 10 dakika içinde dönen işletmelerin %54 daha fazla kazanması tesadüf değil.</p>
+                            </div>
+                        </div>
+                         <div class="interactive-card p-8 rounded-2xl reveal delay-300">
+                            <div class="card-content">
+                                <h3 class="text-xl font-bold mb-2">Düşük Maliyet</h3>
+                                <p class="text-zinc-400">Operasyonel giderleri %40'a kadar azaltır, personel maliyetinden tasarruf sağlar.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+             </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="hizmetler" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16 reveal">
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Hizmetlerimiz</span>
+                    </h2>
+                </div>
+                <div class="bg-[#1C1C1C] p-2 rounded-xl max-w-3xl mx-auto mb-12 reveal">
+                    <div id="tabs-container" class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                        <button class="tab-button active font-semibold py-3 px-4 rounded-lg" data-target="tab1">WhatsApp & Instagram</button>
+                        <button class="tab-button font-semibold py-3 px-4 rounded-lg" data-target="tab2">AI Voice Agent</button>
+                        <button class="tab-button font-semibold py-3 px-4 rounded-lg" data-target="tab3">Email Otomasyonu</button>
+                    </div>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <div id="tab1" class="tab-content active">
+                        <p class="text-center text-lg text-zinc-400 mb-4">Müşteri mesajlarına geç veya eksik cevap vermek satış kaybına yol açar. Çözümümüz: 7/24 hizmet veren AI Agent.</p>
+                        <div class="grid md:grid-cols-2 gap-8 items-start">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-bold">Faydaları:</h3>
+                                <ul class="space-y-2">
+                                    <li class="reveal">. Anında dönüş</li>
+                                    <li class="reveal delay-100">. Müşteri memnuniyeti</li>
+                                    <li class="reveal delay-200">. Daha fazla satış fırsatı</li>
+                                </ul>
+                            </div>
+                            <div class="bg-zinc-900/50 p-4 rounded-lg border border-zinc-800">
+                                <table class="w-full text-left">
+                                    <thead>
+                                        <tr class="border-b border-zinc-700">
+                                            <th class="p-2">Özellik</th>
+                                            <th class="p-2">İnsan</th>
+                                            <th class="p-2 text-green-400">Yapay Zeka</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Cevap Süresi</td><td class="p-2">30 dk+</td><td class="p-2 text-green-400">Anında</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Çalışma Saati</td><td class="p-2">8 saat</td><td class="p-2 text-green-400">7/24</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Maliyet (Aylık)</td><td class="p-2">22.000 TL</td><td class="p-2 text-green-400">%80 Az</td></tr>
+                                        <tr><td class="p-2">Dönüş Oranı</td><td class="p-2">%15</td><td class="p-2 text-green-400">%45</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab2" class="tab-content">
+                        <p class="text-center text-lg text-zinc-400 mb-4">Telefonlara yetişememe ve yüksek personel maliyeti mi yaşıyorsunuz? Çözümümüz: Telefonda insan gibi konuşan AI asistan.</p>
+                        <div class="grid md:grid-cols-2 gap-8 items-start">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-bold">Faydaları:</h3>
+                                <ul class="space-y-2">
+                                    <li>. Sınırsız çağrı yönetimi</li>
+                                    <li>. Düşük operasyonel maliyet</li>
+                                    <li>. 7/24 kesintisiz hizmet</li>
+                                </ul>
+                            </div>
+                            <div class="bg-zinc-900/50 p-4 rounded-lg border border-zinc-800">
+                                <table class="w-full text-left">
+                                    <thead><tr class="border-b border-zinc-700"><th class="p-2">Özellik</th><th class="p-2">İnsan</th><th class="p-2 text-green-400">Yapay Zeka</th></tr></thead>
+                                    <tbody>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Ort. Bekleme Süresi</td><td class="p-2">45+ sn</td><td class="p-2 text-green-400">2 sn</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Dakika Başı Maliyet</td><td class="p-2">8,50 TL</td><td class="p-2 text-green-400">3,30 TL</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Hata Oranı</td><td class="p-2">%5</td><td class="p-2 text-green-400">%1</td></tr>
+                                        <tr><td class="p-2">Çağrı Kapasitesi</td><td class="p-2">Sadece 1 kişi</td><td class="p-2 text-green-400">Aynı anda 15+</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="tab3" class="tab-content">
+                        <p class="text-center text-lg text-zinc-400 mb-4">Teklif ve mail hazırlamak uzun sürüyor ve değerli zamanınızı mı alıyor? Çözümümüz: Otomatik e-mail oluşturma ve gönderme.</p>
+                        <div class="grid md:grid-cols-2 gap-8 items-start">
+                            <div class="space-y-4">
+                                <h3 class="text-xl font-bold">Faydaları:</h3>
+                                <ul class="space-y-2">
+                                    <li>. Zamandan %85 tasarruf</li>
+                                    <li>. Daha çok müşteriyle iletişim</li>
+                                    <li>. Kişiselleştirilmiş pazarlama</li>
+                                </ul>
+                            </div>
+                            <div class="bg-zinc-900/50 p-4 rounded-lg border border-zinc-800">
+                                <table class="w-full text-left">
+                                    <thead><tr class="border-b border-zinc-700"><th class="p-2">Özellik</th><th class="p-2">İnsan</th><th class="p-2 text-green-400">Yapay Zeka</th></tr></thead>
+                                    <tbody>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Mail Başına Süre</td><td class="p-2">15 dk</td><td class="p-2 text-green-400">1 dk</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Haftalık Gönderim</td><td class="p-2">50</td><td class="p-2 text-green-400">5000+</td></tr>
+                                        <tr class="border-b border-zinc-800"><td class="p-2">Kişiselleştirme</td><td class="p-2">Zor</td><td class="p-2 text-green-400">Kolay</td></tr>
+                                        <tr><td class="p-2">Aylık Maliyet</td><td class="p-2">Yüksek</td><td class="p-2 text-green-400">Düşük</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Pain Points Section -->
+        <section class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <p class="font-semibold text-zinc-400 mb-2">Sektörel İstatistikler</p>
+                        <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                            <span>İşletmelerin</span> <span>Acı</span> <span>Noktaları</span>
+                        </h2>
+                        <p class="text-zinc-400 mt-4 text-lg mb-8">İşletme sahipleri değerli zamanlarının büyük bir kısmını tekrarlayan ve otomatize edilebilir görevlere harcıyor.</p>
+                        <ul class="space-y-4 text-lg">
+                            <li class="reveal delay-100"><strong>%40 zaman:</strong> Raporlama ve veri analizi</li>
+                            <li class="reveal delay-200"><strong>%30 zaman:</strong> Müşteri iletişimi ve destek</li>
+                            <li class="reveal delay-300"><strong>%20 zaman:</strong> Teklif hazırlama ve takibi</li>
+                        </ul>
+                        <p class="mt-8 text-xl font-semibold reveal delay-400">Bu işlerin %90'ı yapay zeka ile otomatikleştirilebilir. Zamanınızı asıl işinize ayırın.</p>
+                    </div>
+                    <div class="reveal delay-100">
+                        <!-- GÖRSEL 3: Zaman Kaybı (kağıt yığını) -->
+                        <img src="https://i.hizliresim.com/kdba533.png" onerror="this.onerror=null;this.src='https://placehold.co/600x600/0a0a0a/171717?text=Zaman+Kayb%C4%B1';" alt="Kağıt Yığınları Arasında Çalışan İş İnsanı" class="rounded-2xl w-full h-auto">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ROI Section -->
+        <section id="roi" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6 text-center">
+                <div class="reveal mb-12 md:mb-16">
+                    <p class="font-semibold text-zinc-400 mb-2">Değer Teklifimiz</p>
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Yatırımınızın</span> <span>Geri</span> <span>Dönüşü</span> <span>(ROI)</span>
+                    </h2>
+                    <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Yapay zeka çözümlerimize yapılan yatırımın işletmenize somut getirisini görün.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="interactive-card p-8 rounded-2xl reveal">
+                        <div class="card-content">
+                            <p class="stat-number text-6xl font-bold text-white mb-4" data-goal="20">0</p>
+                            <h3 class="text-xl font-bold">Haftalık Saat Tasarrufu</h3>
+                            <p class="text-zinc-400 mt-2">Yapay zeka çözümlerimizle haftada ortalama 20 saat tasarruf edersiniz.</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-8 rounded-2xl reveal delay-100">
+                        <div class="card-content">
+                            <p class="stat-number text-6xl font-bold text-white mb-4" data-goal="960">0</p>
+                            <h3 class="text-xl font-bold">Yıllık Saat Tasarrufu</h3>
+                            <p class="text-zinc-400 mt-2">Bu, yılda toplam 960 saatlik bir iş gücü tasarrufu anlamına gelir.</p>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-8 rounded-2xl reveal delay-200">
+                        <div class="card-content">
+                            <p class="stat-number text-6xl font-bold text-white mb-4" data-goal="1">+0</p>
+                            <h3 class="text-xl font-bold">Ek Personel Gücü</h3>
+                            <p class="text-zinc-400 mt-2">960 saat, 1 tam zamanlı personelin yıllık çalışma süresine eşittir.</p>
+                        </div>
+                    </div>
+                </div>
+                 <p class="mt-12 text-lg text-zinc-400 reveal delay-300">Bu tasarruflarla işletmeniz daha çok müşteriye hizmet verebilir, daha fazla gelir elde eder ve rekabette öne geçer.</p>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16 reveal">
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Markalar</span> <span>Bizimle</span> <span>Büyüyor</span>
+                    </h2>
+                    <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Müşterilerimizin başarı hikayeleri, en büyük gurur kaynağımız.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="interactive-card p-8 rounded-2xl reveal">
+                        <p class="text-zinc-300 mb-6">"STOID. AI sayesinde müşteri hizmetleri maliyetlerimizi %40 azalttık ve müşteri memnuniyetimiz tavan yaptı. İnanılmaz bir verimlilik artışı!"</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-zinc-700 flex items-center justify-center text-xl font-bold mr-4">T</div>
+                            <div>
+                                <p class="font-bold">Ahmet</p>
+                                <p class="text-zinc-400 text-sm">CEO, TeknoMarket</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-8 rounded-2xl reveal delay-100">
+                        <p class="text-zinc-300 mb-6">"Instagram DM'lerimize yetişemiyorduk. STOID. AI'ın otomasyonu sayesinde hiçbir potansiyel müşteriyi kaçırmıyoruz. Satışlarımız %25 arttı."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-zinc-700 flex items-center justify-center text-xl font-bold mr-4">M</div>
+                            <div>
+                                <p class="font-bold">Mehmet</p>
+                                <p class="text-zinc-400 text-sm">Pazarlama Müdürü, ModaTrend</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="interactive-card p-8 rounded-2xl reveal delay-200">
+                        <p class="text-zinc-300 mb-6">"İçerik üretimi ekibimizin en büyük yüküydü. Artık yapay zeka ile haftalık içerik planımızı saatler içinde oluşturabiliyoruz. Harika bir zaman tasarrufu."</p>
+                        <div class="flex items-center">
+                            <div class="w-12 h-12 rounded-full bg-zinc-700 flex items-center justify-center text-xl font-bold mr-4">G</div>
+                            <div>
+                                <p class="font-bold">Emre</p>
+                                <p class="text-zinc-400 text-sm">Kurucu, GurmeLezzetler</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Process Section -->
+        <section id="surec" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6 text-center">
+                <div class="mb-12 md:mb-16 reveal">
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>3</span> <span>Adımda</span> <span>Dönüşüm</span> <span>Süreci</span>
+                    </h2>
+                    <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Süreci sizin için basit ve şeffaf hale getiriyoruz.</p>
+                </div>
+                <div class="process-grid">
+                    <div class="process-card p-8 rounded-2xl reveal">
+                        <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">1</div>
+                        <h3 class="text-xl font-bold mb-2">Strateji & Planlama</h3>
+                        <p class="text-zinc-400">İhtiyaçlarınızı analiz ediyor ve markanıza özel yapay zeka yol haritasını oluşturuyoruz.</p>
+                    </div>
+                    <div class="process-connector hidden md:block"></div>
+                    <div class="process-card p-8 rounded-2xl reveal delay-200">
+                        <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">2</div>
+                        <h3 class="text-xl font-bold mb-2">Entegrasyon & Aktivasyon</h3>
+                        <p class="text-zinc-400">AI çözümlerini sistemlerinize sorunsuz bir şekilde entegre edip, aktif hale getiriyoruz.</p>
+                    </div>
+                    <div class="process-connector hidden md:block"></div>
+                    <div class="process-card p-8 rounded-2xl reveal delay-400">
+                        <div class="w-12 h-12 bg-white text-black rounded-full flex items-center justify-center text-2xl font-bold mx-auto mb-4">3</div>
+                        <h3 class="text-xl font-bold mb-2">Optimizasyon & Raporlama</h3>
+                        <p class="text-zinc-400">Performansı sürekli izliyor, optimize ediyor ve size düzenli başarı raporları sunuyoruz.</p>
+                    </div>
+                </div>
+                <div class="mt-20 reveal delay-300">
+                    <p class="text-zinc-500 uppercase tracking-widest mb-6">Güvendiğimiz Teknolojiler</p>
+                    <div class="flex justify-center items-center space-x-12 text-2xl font-semibold text-zinc-300">
+                        <span>OpenAI</span>
+                        <span>Google AI</span>
+                        <span>Meta AI</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="fiyatlandirma" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16 reveal">
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Size</span> <span>Özel</span> <span>Strateji</span> <span>ve</span> <span>Fiyatlandırma</span>
+                    </h2>
+                    <p class="text-zinc-400 mt-4 text-lg max-w-3xl mx-auto">Her markanın ihtiyacı farklıdır. Standart paketler yerine, hedeflerinize özel olarak tasarlanmış, esnek ve ölçeklenebilir çözümler sunuyoruz.</p>
+                </div>
+                <div class="max-w-3xl mx-auto interactive-card p-8 md:p-12 rounded-2xl reveal delay-100">
+                    <div class="card-content text-center">
+                        <h3 class="text-3xl font-bold">Projenizi Konuşalım</h3>
+                        <p class="text-zinc-400 mt-4 mb-8 max-w-xl mx-auto">Markanızın hedeflerini, karşılaştığı zorlukları ve büyüme potansiyelini analiz ederek size en uygun yapay zeka stratejisini birlikte oluşturalım.</p>
+                        <ul class="space-y-4 text-zinc-300 my-8 text-left inline-block">
+                            <li class="flex items-center gap-3 reveal delay-100"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>Kişiselleştirilmiş Çözüm Tasarımı</span></li>
+                            <li class="flex items-center gap-3 reveal delay-200"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>Esnek ve Şeffaf Fiyatlandırma</span></li>
+                            <li class="flex items-center gap-3 reveal delay-300"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>Detaylı ROI (Yatırım Geri Dönüşü) Analizi</span></li>
+                            <li class="flex items-center gap-3 reveal delay-400"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>Ölçeklenebilir Altyapı ve Büyüme Planı</span></li>
+                            <li class="flex items-center gap-3 reveal delay-500"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>7/24 Öncelikli Teknik Destek</span></li>
+                            <li class="flex items-center gap-3 reveal delay-600"><i data-lucide="check" class="w-5 h-5 text-green-400"></i><span>Sürekli Optimizasyon ve Raporlama</span></li>
+                        </ul>
+                        <div class="mt-8 reveal delay-700">
+                           <a href="#iletisim" class="inline-block bg-white text-black font-bold px-8 py-3 rounded-lg cta-button">Teklif Almak İçin Ulaşın</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12 md:mb-16 reveal">
+                    <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                        <span>Sıkça</span> <span>Sorulan</span> <span>Sorular</span>
+                    </h2>
+                    <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Aklınızdaki soruların cevapları burada.</p>
+                </div>
+                <div class="max-w-3xl mx-auto space-y-4">
+                    <div class="border-b border-zinc-800 reveal">
+                        <button class="faq-question w-full flex justify-between items-center text-left py-6">
+                            <span class="text-xl font-semibold">Entegrasyon süreci ne kadar sürer?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="pb-6 text-zinc-400">Entegrasyon süreci, projenizin karmaşıklığına ve mevcut sistemlerinizin yapısına bağlı olarak değişmekle birlikte, genellikle 1 ila 3 hafta arasında tamamlanır. Size özel bir zaman çizelgesi sunmak için projenizin detaylarını analiz ediyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="border-b border-zinc-800 reveal delay-100">
+                        <button class="faq-question w-full flex justify-between items-center text-left py-6">
+                            <span class="text-xl font-semibold">Yatırımın geri dönüşünü (ROI) ne zaman görmeye başlarız?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="pb-6 text-zinc-400">Çoğu müşterimiz, otomasyon çözümlerimizin devreye girmesiyle birlikte ilk 2-3 ay içinde verimlilik artışı, maliyet tasarrufu ve satışlarda artış gibi somut sonuçlar görmeye başlar. Detaylı bir ROI analizi için sizinle birlikte çalışıyoruz.</p>
+                        </div>
+                    </div>
+                    <div class="border-b border-zinc-800 reveal delay-200">
+                        <button class="faq-question w-full flex justify-between items-center text-left py-6">
+                            <span class="text-xl font-semibold">Verilerimizin güvenliği nasıl sağlanıyor?</span>
+                            <i data-lucide="chevron-down"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p class="pb-6 text-zinc-400">Veri güvenliği en büyük önceliğimizdir. Sektör standardı şifreleme protokolleri kullanıyor ve tüm veri işleme süreçlerimizi KVKK gibi yasal düzenlemelere uygun olarak yürütüyoruz. Verileriniz, yalnızca size özel ve güvenli bir altyapıda saklanır.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="iletisim" class="py-16 md:py-24 bg-transparent">
+            <div class="container mx-auto px-6 text-center reveal">
+                 <h2 class="animated-headline-words text-4xl md:text-5xl font-bold">
+                    <span>Beraber</span> <span>İşletmenizi</span> <span>Büyütelim!</span>
+                </h2>
+                 <p class="text-zinc-400 mt-4 text-lg max-w-2xl mx-auto">Yapay zeka ve otomasyon, günümüz rekabetçi pazarında bir zorunluktur. Bu dönüşüm yolculuğunda sizin stratejik ortağınız olmaya hazırız.</p>
+                 <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="https://www.instagram.com/stoid.ai/" target="_blank" class="w-full sm:w-auto flex items-center justify-center gap-x-3 bg-white text-black font-bold px-8 py-4 rounded-lg cta-button text-lg">
+                        <i data-lucide="instagram"></i>
+                        <span>Instagram'dan Ulaşın</span>
+                    </a>
+                    <a href="mailto:stoidagency@gmail.com" class="w-full sm:w-auto flex items-center justify-center gap-x-3 bg-zinc-800 text-white font-bold px-8 py-4 rounded-lg cta-button text-lg hover:bg-zinc-700">
+                        <i data-lucide="mail"></i>
+                        <span>Mail Gönderin</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black border-t border-zinc-900">
+        <div class="container mx-auto px-6 py-8">
+            <div class="text-center">
+                <a href="#" class="text-2xl font-black tracking-tighter">STOID.</a>
+                <div class="flex justify-center space-x-6 mt-6">
+                    <a href="#" class="text-zinc-500 hover:text-white transition-transform duration-300 hover:scale-110"><i data-lucide="twitter"></i></a>
+                    <a href="https://www.instagram.com/stoid.ai/" target="_blank" class="text-zinc-500 hover:text-white transition-transform duration-300 hover:scale-110"><i data-lucide="instagram"></i></a>
+                    <a href="#" class="text-zinc-500 hover:text-white transition-transform duration-300 hover:scale-110"><i data-lucide="linkedin"></i></a>
+                </div>
+            </div>
+            <div class="text-center text-zinc-600 mt-8 pt-6 border-t border-zinc-900">
+                <p class="text-sm">&copy; 2025 STOID. Yapay Zeka Ajansı. Tüm hakları saklıdır.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            try {
+                lucide.createIcons();
+
+                const mobileMenuButton = document.getElementById('mobile-menu-button');
+                const mobileMenu = document.getElementById('mobile-menu');
+                mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+                document.querySelectorAll('#mobile-menu a').forEach(link => link.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+                // Card Hover Glow Logic
+                document.querySelectorAll('.interactive-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        const x = e.clientX - rect.left;
+                        const y = e.clientY - rect.top;
+                        card.style.setProperty('--mouse-x', `${x}px`);
+                        card.style.setProperty('--mouse-y', `${y}px`);
+                    });
+                });
+
+                 // NEW Word-by-Word Text Animation
+                const animatedHeadlines = document.querySelectorAll('.animated-headline-words');
+                const headlineObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const el = entry.target;
+                            el.classList.add('visible');
+                            const spans = el.querySelectorAll('span');
+                            spans.forEach((span, index) => {
+                                span.style.transitionDelay = `${index * 0.05}s`;
+                            });
+                            headlineObserver.unobserve(el);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                animatedHeadlines.forEach(h => headlineObserver.observe(h));
+
+
+                // Enhanced Number Counter Animation
+                const statNumbers = document.querySelectorAll('.stat-number');
+                const numberObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            const numElement = entry.target;
+                            const goal = parseInt(numElement.dataset.goal);
+                            const originalText = numElement.textContent;
+                            const prefix = originalText.match(/^[^\d]*/)[0];
+                            const suffix = originalText.match(/[^\d]*$/)[0];
+                            
+                            let current = 0;
+                            const duration = 1500;
+                            const frameRate = 60;
+                            const totalFrames = duration / (1000 / frameRate);
+                            const increment = goal / totalFrames;
+
+                            const updateNumber = () => {
+                                current += increment;
+                                if (current >= goal) {
+                                    numElement.textContent = `${prefix}${goal}${suffix}`;
+                                    return;
+                                }
+                                numElement.textContent = `${prefix}${Math.ceil(current)}${suffix}`;
+                                requestAnimationFrame(updateNumber);
+                            };
+                            requestAnimationFrame(updateNumber);
+                            
+                            numberObserver.unobserve(numElement);
+                        }
+                    });
+                }, { threshold: 0.8 });
+                statNumbers.forEach(num => numberObserver.observe(num));
+
+
+                // Intersection Observer for general animations
+                const revealElements = document.querySelectorAll('.reveal');
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.1
+                });
+
+                revealElements.forEach(el => {
+                    observer.observe(el);
+                });
+                
+                // Tabs logic
+                const tabsContainer = document.getElementById('tabs-container');
+                if(tabsContainer) {
+                    const tabButtons = tabsContainer.querySelectorAll('.tab-button');
+                    const tabContents = document.querySelectorAll('.tab-content');
+
+                    tabButtons.forEach(button => {
+                        button.addEventListener('click', () => {
+                            tabButtons.forEach(btn => btn.classList.remove('active'));
+                            button.classList.add('active');
+
+                            tabContents.forEach(content => {
+                                if (content.id === button.dataset.target) {
+                                    content.classList.add('active');
+                                } else {
+                                    content.classList.remove('active');
+                                }
+                            });
+                        });
+                    });
+                }
+
+                // FAQ Accordion Logic
+                const faqQuestions = document.querySelectorAll('.faq-question');
+                faqQuestions.forEach(question => {
+                    question.addEventListener('click', () => {
+                        const answer = question.nextElementSibling;
+                        question.classList.toggle('open');
+                        answer.classList.toggle('open');
+                    });
+                });
+
+                // Process Section Animation
+                const processGrid = document.querySelector('.process-grid');
+                const processObserver = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('visible');
+                            processObserver.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+
+                if (processGrid) {
+                    processObserver.observe(processGrid);
+                }
+
+                // Particle Canvas Logic
+                const canvas = document.getElementById('particle-canvas');
+                if (canvas) {
+                    const ctx = canvas.getContext('2d');
+                    let particles = [];
+                    let mouse = { x: null, y: null };
+
+                    const setCanvasSize = () => {
+                        canvas.width = canvas.offsetWidth;
+                        canvas.height = canvas.offsetHeight;
+                    };
+                    setCanvasSize();
+                    window.addEventListener('resize', setCanvasSize);
+                    
+                    canvas.parentElement.addEventListener('mousemove', (e) => {
+                        const rect = canvas.getBoundingClientRect();
+                        mouse.x = e.clientX - rect.left;
+                        mouse.y = e.clientY - rect.top;
+                    });
+                    
+                    canvas.parentElement.addEventListener('mouseleave', () => {
+                        mouse.x = null;
+                        mouse.y = null;
+                    });
+
+                    class Particle {
+                        constructor(x, y) {
+                            this.x = x;
+                            this.y = y;
+                            this.size = Math.random() * 2 + 1;
+                            this.baseX = this.x;
+                            this.baseY = this.y;
+                            this.density = (Math.random() * 30) + 1;
+                            this.color = 'rgba(255,255,255,0.8)';
+                        }
+                        draw() {
+                            ctx.fillStyle = this.color;
+                            ctx.beginPath();
+                            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                            ctx.closePath();
+                            ctx.fill();
+                        }
+                        update() {
+                            let dx = mouse.x - this.x;
+                            let dy = mouse.y - this.y;
+                            let distance = Math.sqrt(dx * dx + dy * dy);
+                            let forceDirectionX = dx / distance;
+                            let forceDirectionY = dy / distance;
+                            let maxDistance = 100;
+                            let force = (maxDistance - distance) / maxDistance;
+                            let directionX = (forceDirectionX * force * this.density);
+                            let directionY = (forceDirectionY * force * this.density);
+                            
+                            if (distance < maxDistance && mouse.x !== null) {
+                                this.x -= directionX;
+                                this.y -= directionY;
+                            } else {
+                                if (this.x !== this.baseX) {
+                                    let dx = this.x - this.baseX;
+                                    this.x -= dx / 10;
+                                }
+                                if (this.y !== this.baseY) {
+                                    let dy = this.y - this.baseY;
+                                    this.y -= dy / 10;
+                                }
+                            }
+                        }
+                    }
+
+                    function init() {
+                        particles = [];
+                        for (let i = 0; i < 100; i++) {
+                            let x = Math.random() * canvas.width;
+                            let y = Math.random() * canvas.height;
+                            particles.push(new Particle(x, y));
+                        }
+                    }
+
+                    function animate() {
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                        for (let i = 0; i < particles.length; i++) {
+                            particles[i].update();
+                            particles[i].draw();
+                        }
+                        requestAnimationFrame(animate);
+                    }
+                    
+                    init();
+                    animate();
+                }
+            } catch (error) {
+                console.error("Web sitesi başlatılırken bir hata oluştu:", error);
+                // Hata mesajını kullanıcıya göstermek için bir element oluşturabilirsiniz.
+                const errorDiv = document.createElement('div');
+                errorDiv.style.cssText = 'position:fixed;top:10px;left:10px;padding:10px;background:red;color:white;z-index:9999;';
+                errorDiv.innerText = 'Bir hata oluştu. Lütfen konsolu kontrol edin.';
+                document.body.appendChild(errorDiv);
+            }
+        });
+    </script>
+</body>
+</html>
+
+
